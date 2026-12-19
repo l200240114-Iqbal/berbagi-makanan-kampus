@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Makanan;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class MakananController extends Controller
 {
@@ -35,6 +36,13 @@ class MakananController extends Controller
         }
     }
 
+    private function cekPemilik(Makanan $makanan)
+    {
+        if ($makanan->user_id != Auth::id()) {
+            abort(403, 'Ini bukan makanan milik Anda.');
+        }
+    }
+
     public function index()
     {
         $makanans = Makanan::orderBy('batas_waktu')->get();
@@ -49,6 +57,7 @@ class MakananController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate($this->aturan());
+        $data['user_id'] = Auth::id();
 
         if ($request->hasFile('foto')) {
             $data['foto'] = $this->simpanFoto($request);
@@ -65,11 +74,13 @@ class MakananController extends Controller
 
     public function edit(Makanan $makanan)
     {
+        $this->cekPemilik($makanan);
         return view('makanan.edit', compact('makanan'));
     }
 
     public function update(Request $request, Makanan $makanan)
     {
+        $this->cekPemilik($makanan);
         $data = $request->validate($this->aturan());
 
         if ($request->hasFile('foto')) {
@@ -83,6 +94,7 @@ class MakananController extends Controller
 
     public function destroy(Makanan $makanan)
     {
+        $this->cekPemilik($makanan);
         $this->hapusFoto($makanan->foto);
         $makanan->delete();
         return redirect()->route('makanan.index')->with('sukses', 'Makanan berhasil dihapus.');

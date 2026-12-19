@@ -1,21 +1,61 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
     margin: 0;
     background-color: #f2f2f2;
+    color: #222;
+}
+
+a {
+    color: #1565c0;
 }
 
 header {
-    background-color: green;
+    background-color: #2e7d32;
     color: white;
-    padding: 10px 20px;
+    padding: 15px 30px;
+}
+
+header h1 {
+    margin: 0 0 10px 0;
 }
 
 header a {
     color: white;
+    text-decoration: none;
+    margin: 0 5px;
+}
+
+header a:hover {
+    text-decoration: underline;
+}
+
+header button {
+    background: none;
+    border: 1px solid white;
+    color: white;
+    padding: 3px 10px;
+    margin: 0;
+    cursor: pointer;
+}
+
+header button:hover {
+    background-color: white;
+    color: #2e7d32;
 }
 
 main {
-    padding: 20px;
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+h2 {
+    border-bottom: 2px solid #2e7d32;
+    padding-bottom: 8px;
 }
 
 table {
@@ -26,44 +66,99 @@ table {
 
 th,
 td {
-    border: 1px solid black;
-    padding: 6px;
+    border: 1px solid #ccc;
+    padding: 8px;
     text-align: left;
 }
 
 th {
-    background-color: #cccccc;
+    background-color: #2e7d32;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tr:hover {
+    background-color: #eef7ee;
+}
+
+td img {
+    border-radius: 4px;
+}
+
+main > form {
+    background-color: white;
+    border: 1px solid #ccc;
+    padding: 20px;
+    max-width: 450px;
 }
 
 label {
     display: block;
-    margin-top: 10px;
+    margin-top: 12px;
+    font-weight: bold;
 }
 
 input,
 select {
-    padding: 4px;
-    width: 300px;
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #999;
+}
+
+input[type="file"] {
+    border: none;
+    padding-left: 0;
 }
 
 button {
-    margin-top: 10px;
-    padding: 4px 10px;
+    margin-top: 12px;
+    padding: 8px 16px;
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1b5e20;
+}
+
+td button {
+    margin-top: 0;
+    padding: 3px 10px;
+    background-color: #c62828;
+}
+
+td button:hover {
+    background-color: #8e0000;
 }
 
 .sukses {
-    background-color: #ccffcc;
-    border: 1px solid green;
-    padding: 8px;
+    background-color: #e8f5e9;
+    border: 1px solid #2e7d32;
+    padding: 10px;
+    margin-bottom: 15px;
 }
 
 .error {
-    background-color: #ffcccc;
-    border: 1px solid red;
-    padding: 5px;
+    background-color: #ffebee;
+    border: 1px solid #c62828;
+    padding: 10px;
+    margin-bottom: 15px;
+    max-width: 450px;
+}
+
+.error ul {
+    margin: 0;
+    padding-left: 20px;
 }
 
 footer {
     text-align: center;
-    padding: 10px;
+    padding: 20px;
+    color: #555;
 }

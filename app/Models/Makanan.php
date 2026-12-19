@@ -8,9 +8,9 @@ class Makanan extends Model
 {
     protected $table = 'makanans';
 
-    protected $fillable = [
+        protected $fillable = [
         'nama_makanan', 'nama_tempat', 'jumlah',
-        'harga', 'batas_waktu', 'status', 'foto',
+        'harga', 'batas_waktu', 'status', 'foto', 'user_id',
     ];
 
     protected $casts = [

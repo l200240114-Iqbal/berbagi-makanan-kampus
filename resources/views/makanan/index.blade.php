@@ -19,12 +19,12 @@
             <tr>
                 <td>{{ $loop->iteration }}</td>
                 <td>
-    @if ($m->foto)
-        <img src="{{ asset('uploads/' . $m->foto) }}" width="80">
-    @else
-        -
-    @endif
-</td>
+                    @if ($m->foto)
+                        <img src="{{ asset('uploads/' . $m->foto) }}" width="80">
+                    @else
+                        -
+                    @endif
+                </td>
                 <td>{{ $m->nama_makanan }}</td>
                 <td>{{ $m->nama_tempat }}</td>
                 <td>{{ $m->jumlah }}</td>
@@ -32,13 +32,17 @@
                 <td>{{ $m->batas_waktu->format('d-m-Y H:i') }}</td>
                 <td>{{ $m->status }}</td>
                 <td>
-                    <a href="{{ route('makanan.show', $m) }}">Detail</a> |
-                    <a href="{{ route('makanan.edit', $m) }}">Edit</a> |
-                    <form action="{{ route('makanan.destroy', $m) }}" method="POST" style="display:inline">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" onclick="return confirm('Yakin hapus?')">Hapus</button>
-                    </form>
+                    <a href="{{ route('makanan.show', $m) }}">Detail</a>
+                    @auth
+                        @if (auth()->id() == $m->user_id)
+                            | <a href="{{ route('makanan.edit', $m) }}">Edit</a> |
+                            <form action="{{ route('makanan.destroy', $m) }}" method="POST" style="display:inline">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" onclick="return confirm('Yakin hapus?')">Hapus</button>
+                            </form>
+                        @endif
+                    @endauth
                 </td>
             </tr>
         @empty

@@ -15,11 +15,20 @@ class AuthController extends Controller
 
     public function register(Request $request)
     {
-        $data = $request->validate([
+                $data = $request->validate([
             'name'     => 'required|max:100',
             'email'    => 'required|email|unique:users,email',
             'password' => 'required|min:6|confirmed',
             'role'     => 'required|in:mahasiswa,penyedia',
+        ], [
+            'name.required'      => 'Nama wajib diisi.',
+            'email.required'     => 'Email wajib diisi.',
+            'email.email'        => 'Format email tidak benar.',
+            'email.unique'       => 'Email ini sudah terdaftar. Gunakan email lain atau langsung login.',
+            'password.required'  => 'Password wajib diisi.',
+            'password.min'       => 'Password minimal 6 karakter.',
+            'password.confirmed' => 'Ulangi password tidak sama dengan password.',
+            'role.required'      => 'Pilih peran terlebih dahulu.',
         ]);
 
         $data['status'] = $data['role'] == 'penyedia' ? 'menunggu' : 'aktif';

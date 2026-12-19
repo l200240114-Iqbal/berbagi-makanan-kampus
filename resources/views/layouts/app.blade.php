@@ -6,11 +6,13 @@
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
-        <header>
+            <header>
         <h1>Berbagi Makanan Kampus</h1>
         <a href="/makanan">Daftar Makanan</a> |
-        <a href="/makanan/create">Tambah Makanan</a> |
         @auth
+            @if (auth()->user()->role == 'penyedia')
+                <a href="/makanan/create">Tambah Makanan</a> |
+            @endif
             Halo, {{ auth()->user()->name }} ({{ auth()->user()->role }}) |
             <form action="{{ route('logout') }}" method="POST" style="display:inline">
                 @csrf
