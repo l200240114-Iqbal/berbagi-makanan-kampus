@@ -15,7 +15,7 @@ class AuthController extends Controller
 
     public function register(Request $request)
     {
-                $data = $request->validate([
+        $data = $request->validate([
             'name'     => 'required|max:100',
             'email'    => 'required|email|unique:users,email',
             'password' => 'required|min:6|confirmed',
@@ -53,6 +53,10 @@ class AuthController extends Controller
         $data = $request->validate([
             'email'    => 'required|email',
             'password' => 'required',
+        ], [
+            'email.required'    => 'Email wajib diisi.',
+            'email.email'       => 'Format email tidak benar.',
+            'password.required' => 'Password wajib diisi.',
         ]);
 
         if (!Auth::attempt($data)) {
@@ -60,10 +64,21 @@ class AuthController extends Controller
                 ->withInput($request->only('email'));
         }
 
-        if (Auth::user()->status == 'menunggu') {
+        // Cek status akun: hanya yang 'aktif' yang boleh masuk
+        if (Auth::user()->status != 'aktif') {
+            $status = Auth::user()->status;
             Auth::logout();
-            return redirect()->route('login')
-                ->withErrors(['email' => 'Akun Anda belum disetujui admin.']);
+
+            $pesan = 'Akun Anda belum aktif atau dinonaktifkan oleh admin.';
+            if ($status == 'menunggu') {
+                $pesan = 'Akun Anda belum disetujui admin.';
+            } elseif ($status == 'ditolak') {
+                $pesan = 'Pendaftaran akun Anda ditolak oleh admin.';
+            } elseif ($status == 'nonaktif') {
+                $pesan = 'Akun Anda telah dinonaktifkan oleh admin.';
+            }
+
+            return redirect()->route('login')->withErrors(['email' => $pesan]);
         }
 
         $request->session()->regenerate();

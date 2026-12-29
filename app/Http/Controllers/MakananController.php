@@ -20,6 +20,8 @@ class MakananController extends Controller
             'foto'         => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
             'link_maps'    => 'nullable|url|max:500',
             'nomor_wa'     => 'nullable|string|max:20',
+            'latitude'  => 'nullable|numeric',
+            'longitude' => 'nullable|numeric',
         ];
     }
 

@@ -44,3 +44,11 @@ Route::middleware(['auth', CekRole::class . ':admin'])->prefix('admin')->group(f
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+Route::middleware(['auth', CekRole::class . ':admin'])->prefix('admin')->group(function () {
+    Route::get('/penyedia', [AdminController::class, 'index'])->name('admin.penyedia');
+    Route::patch('/penyedia/{user}/setujui', [AdminController::class, 'setujui'])->name('admin.setujui');
+    Route::patch('/penyedia/{user}/tolak', [AdminController::class, 'tolak'])->name('admin.tolak');
+    Route::patch('/penyedia/{user}/nonaktifkan', [AdminController::class, 'nonaktifkan'])->name('admin.nonaktifkan');
+    Route::patch('/penyedia/{user}/aktifkan', [AdminController::class, 'aktifkan'])->name('admin.aktifkan');
+});
