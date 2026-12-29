@@ -29,6 +29,13 @@
     <option value="tersedia" {{ old('status', $makanan->status ?? 'tersedia') == 'tersedia' ? 'selected' : '' }}>Tersedia</option>
     <option value="habis" {{ old('status', $makanan->status ?? '') == 'habis' ? 'selected' : '' }}>Habis</option>
 </select>
+
+<label>Link Google Maps (opsional)</label>
+<input type="url" name="link_maps" value="{{ old('link_maps', $makanan->link_maps ?? '') }}" placeholder="https://maps.google.com/...">
+
+<label>Nomor WhatsApp (opsional)</label>
+<input type="text" name="nomor_wa" value="{{ old('nomor_wa', $makanan->nomor_wa ?? '') }}" placeholder="08xxxxxxxxxx">
+
 <label>Foto makanan (jpg atau png, maksimal 2 MB)</label>
 <input type="file" name="foto">
 

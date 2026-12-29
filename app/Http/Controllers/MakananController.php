@@ -18,6 +18,8 @@ class MakananController extends Controller
             'batas_waktu'  => 'required|date',
             'status'       => 'required|in:tersedia,habis',
             'foto'         => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'link_maps'    => 'nullable|url|max:500',
+            'nomor_wa'     => 'nullable|string|max:20',
         ];
     }
 
@@ -64,6 +66,7 @@ class MakananController extends Controller
         }
 
         Makanan::create($data);
+
         return redirect()->route('makanan.index')->with('sukses', 'Makanan berhasil ditambahkan.');
     }
 
@@ -81,6 +84,7 @@ class MakananController extends Controller
     public function update(Request $request, Makanan $makanan)
     {
         $this->cekPemilik($makanan);
+
         $data = $request->validate($this->aturan());
 
         if ($request->hasFile('foto')) {
@@ -89,6 +93,7 @@ class MakananController extends Controller
         }
 
         $makanan->update($data);
+
         return redirect()->route('makanan.index')->with('sukses', 'Makanan berhasil diubah.');
     }
 
@@ -97,6 +102,28 @@ class MakananController extends Controller
         $this->cekPemilik($makanan);
         $this->hapusFoto($makanan->foto);
         $makanan->delete();
+
         return redirect()->route('makanan.index')->with('sukses', 'Makanan berhasil dihapus.');
+    }
+
+    public function ambil(Makanan $makanan)
+    {
+        if (!auth()->check() || auth()->user()->role != 'mahasiswa') {
+            return back()->withErrors(['msg' => 'Hanya mahasiswa yang bisa mengambil makanan.']);
+        }
+
+        if ($makanan->status != 'tersedia' || $makanan->jumlah <= 0) {
+            return back()->withErrors(['msg' => 'Maaf, makanan sudah habis.']);
+        }
+
+        $makanan->jumlah = $makanan->jumlah - 1;
+
+        if ($makanan->jumlah == 0) {
+            $makanan->status = 'habis';
+        }
+
+        $makanan->save();
+
+        return redirect('/makanan')->with('sukses', 'Berhasil mengambil 1 porsi ' . $makanan->nama_makanan . '.');
     }
 }
